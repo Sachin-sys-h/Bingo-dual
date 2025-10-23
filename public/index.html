@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bingo Duel - Socket.IO</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Bingo Duel</h1>
+      <div class="controls">
+        <label for="roomInput" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Room ID</label>
+        <input id="roomInput" type="text" placeholder="Room ID (or leave blank to auto)" />
+        <button id="createBtn" type="button" aria-label="Create room">Create</button>
+        <button id="joinBtn" type="button" aria-label="Join room">Join</button>
+        <button id="leaveBtn" class="hidden" type="button" aria-label="Leave room">Leave</button>
+        
+      </div>
+      <div class="meta">
+        <span id="infoRoom">Room: -</span>
+        <span id="infoSlot">You: -</span>
+        <span id="infoTurn">Turn: -</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="left">
+        <div class="scores">
+          <div>Player1: <b id="score1">0</b></div>
+          <div>Player2: <b id="score2">0</b></div>
+        </div>
+        <h3 id="scoreDisplay">Player1: 0  | Player2: 0</h3>
+        <div id="board" class="board"></div>
+      </section>
+
+      <aside class="right">
+        <div class="log">
+          <h3>Game Log</h3>
+          <div id="logArea" aria-live="polite" role="log"></div>
+        </div>
+        <div class="winner" id="winnerMsg"></div>
+      </aside>
+    </main>
+    <footer>
+      <small>Open on two devices/tabs. Create on one, Join on another.</small>
+    </footer>
+  </div>
+
+
+  <!-- Win Popup -->
+<div id="winPopup" class="popup">
+  <div class="popup-card">
+    <h2>🎉 Bingo!</h2>
+    <p id="winText">You completed 5 lines!</p>
+    <button id="closePopup">OK</button>
+  </div>
+</div>
+
+<!-- Universal popup (used for info / win / loss / error) -->
+<div id="winPopup" class="popup">
+  <div class="popup-card" id="popupCard">
+    <h2 id="winText">Message</h2>
+    <button id="closePopup">OK</button>
+  </div>
+</div>
+
+
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
